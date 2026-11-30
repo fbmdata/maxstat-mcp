@@ -14,13 +14,15 @@ see [MaxStat updates](UPDATES.md) (Russian).
 
 ### Added
 
+- API-token authentication for counter and schema requests. Index figures now
+  come from unfiltered API search totals, including deleted posts.
 - Documented the public API's `post_type=poll` filter and `type=poll` responses
   for search results and post details.
 - A service, public API, and MCP news log linked from README.
 - Instructions for MAX, Telegram, and Webhook notifications, with separate
   messenger delivery limits.
-- A counter refresh command that can import dated browser HTML when the public
-  page requires a CAPTCHA. Failed reads and renders leave the previous files intact.
+- A counter refresh command with dated HTML import for saved snapshots.
+  Failed API reads and renders leave the previous files intact.
 - A demo renderer that works across environments, plus checks that README
   and GIF statistics match `data/index-stats.json`.
 

@@ -63,13 +63,17 @@
 
 <!-- maxstat:index:ru:start -->
 
-| На 8 ноября 2026 года |           Всего |
-| --------------------- | --------------: |
-| Каналы MAX            |     **672 837** |
-| Публикации            | **155 837 316** |
-| Категории             |          **42** |
+**Индекс поиска API.**
 
-[Источник: MaxStat](https://maxstat.ru/service).
+| На 30 ноября 2026 года |           Всего |
+| ---------------------- | --------------: |
+| Каналы MAX             |     **731 074** |
+| Публикации             | **180 656 263** |
+| Категории              |          **42** |
+
+Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
+
+[Источник: MaxStat API](https://maxstat.ru/api/docs).
 
 <!-- maxstat:index:ru:end -->
 
@@ -414,9 +418,10 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-As of November 8, 2026: **672,837 channels**,
-**155,837,316 posts**, **42 categories**.
-[Source: MaxStat](https://maxstat.ru/service).
+**Search API totals.** As of November 30, 2026: **731,074 channels**,
+**180,656,263 posts**, **42 categories**.
+Unfiltered search totals cover public and private channels, and posts including deleted ones.
+[Source: MaxStat API](https://maxstat.ru/api/docs).
 
 <!-- maxstat:index:en:end -->
 
