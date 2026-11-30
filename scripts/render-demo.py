@@ -14,7 +14,7 @@ parser.add_argument('--output', type=Path, default=REPO / 'assets/maxstat-mcp-de
 parser.add_argument('--work-dir', type=Path)
 args = parser.parse_args()
 snapshot = json.loads(args.stats.read_text())
-if snapshot.get('source') != 'https://maxstat.ru/service' or any(
+if snapshot.get('source') not in ('https://maxstat.ru/service', 'https://maxstat.ru/api') or any(
     type(snapshot.get(key)) is not int or snapshot[key] <= 0 for key in ('channels', 'posts', 'categories')
 ):
     raise ValueError('A valid production index snapshot is required.')
@@ -78,7 +78,10 @@ def slide(number, filters):
     ])
 
 
-stats = [text('База MaxStat', 48, 117, 38, bold=True)]
+api_stats = snapshot['source'] == 'https://maxstat.ru/api'
+stats_title = 'Поиск MaxStat API' if api_stats else 'База MaxStat'
+stats_source = 'maxstat.ru/api/docs' if api_stats else 'maxstat.ru/service'
+stats = [text(stats_title, 48, 117, 38, bold=True)]
 for i, (key, label) in enumerate([('channels', 'каналов MAX'), ('posts', 'публикаций'), ('categories', 'категории')]):
     x = 48 + i * 292
     stats.extend([
@@ -87,7 +90,7 @@ for i, (key, label) in enumerate([('channels', 'каналов MAX'), ('posts', 
         text(label, x + 17, 278, 20, '0xB9B3CC'),
     ])
 stats.extend([
-    text(f'На {as_of} · maxstat.ru/service', 48, 373, 19, '0xB9B3CC'),
+    text(f'На {as_of} · {stats_source}', 48, 373, 19, '0xB9B3CC'),
     text('Codex · Claude Code · Cursor · Gemini CLI', 48, 432, 24),
     text('Удалённый сервер · Streamable HTTP', 48, 485, 18, '0x9D96AE'),
 ])
