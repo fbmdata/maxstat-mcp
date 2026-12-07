@@ -65,10 +65,10 @@
 
 **Индекс поиска API.**
 
-| На 30 ноября 2026 года |           Всего |
+| На 7 декабря 2026 года |           Всего |
 | ---------------------- | --------------: |
-| Каналы MAX             |     **731 074** |
-| Публикации             | **180 656 263** |
+| Каналы MAX             |     **736 280** |
+| Публикации             | **187 466 357** |
 | Категории              |          **42** |
 
 Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
@@ -418,8 +418,8 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-**Search API totals.** As of November 30, 2026: **731,074 channels**,
-**180,656,263 posts**, **42 categories**.
+**Search API totals.** As of December 7, 2026: **736,280 channels**,
+**187,466,357 posts**, **42 categories**.
 Unfiltered search totals cover public and private channels, and posts including deleted ones.
 [Source: MaxStat API](https://maxstat.ru/api/docs).
 
