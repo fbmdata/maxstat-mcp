@@ -7,6 +7,9 @@ see [MaxStat updates](UPDATES.md) (Russian).
 
 ### Changed
 
+- Clarified channel search in README and agent guides: name or description text,
+  channel ID, `@nickname`, and MAX/MaxStat channel links.
+
 - Rewrote descriptions, setup guides, plugin text, and demo captions in plain language.
 - Updated the index snapshot to November 8, 2026: 672,837 channels,
   155,837,316 posts, and 42 categories.
