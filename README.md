@@ -28,6 +28,9 @@
 
 ### Что нового
 
+**Поиск каналов.** Ищите по названию, описанию, ID, нику `@name` или ссылке
+MAX/MaxStat. [Параметры поиска](#параметры-и-ограничения-данных).
+
 **Опросы в API.** Ищите публикации с опросами по фильтру `post_type=poll`.
 В результатах поиска и карточке публикации они имеют тип `poll`.
 
@@ -41,7 +44,7 @@
 
 | Область             | Какие данные возвращает MCP                                                                                                                 |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Поиск каналов       | Название, описание, URL, категория, тип доступа, диапазоны аудитории и числа публикаций, сортировка по релевантности, дате или аудитории    |
+| Поиск каналов       | Название, описание, ID, ник `@name` или ссылка MAX/MaxStat; фильтры по категории, доступу, аудитории и числу публикаций; сортировка         |
 | Карточка канала     | ID, название, описание, аватар, URL, публичный или закрытый доступ, подписчики, публикации, категории, даты и статус РКН, когда он доступен |
 | Динамика аудитории  | Дневные значения, минимум, максимум, абсолютный и процентный рост за выбранный период                                                       |
 | Просмотры и реакции | Суммарные, средние и максимальные значения на публикацию и дневная история                                                                  |
@@ -65,11 +68,11 @@
 
 **Индекс поиска API.**
 
-| На 7 декабря 2026 года |           Всего |
-| ---------------------- | --------------: |
-| Каналы MAX             |     **736 280** |
-| Публикации             | **187 466 357** |
-| Категории              |          **42** |
+| На 14 декабря 2026 года |           Всего |
+| ----------------------- | --------------: |
+| Каналы MAX              |     **757 771** |
+| Публикации              | **195 535 035** |
+| Категории               |          **42** |
 
 Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
 
@@ -280,6 +283,9 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
   Не преобразуйте их в JavaScript `Number`: возможна потеря точности.
 - В поиске `limit` — от 1 до 100, `offset` — от 0; `offset + limit` не больше
   10 000. Для больших выборок уточняйте фильтры.
+- В `search_channels.search` передавайте название, текст описания, ID канала,
+  ник `@name` или ссылку на канал в MAX/MaxStat. Карточку по известному ID
+  получайте через `get_channel` за 1 кредит. Поиск стоит 3 кредита.
 - `search_channels` сортирует по `subscribers`, `posts`, `date` или `score`.
   Для рейтинга по росту сначала получите кандидатов, затем запросите
   `get_channel_subscribers` за один период и отсортируйте их сами. Рейтинг
@@ -405,6 +411,9 @@ MCP и API расходуют общий баланс кредитов. Тари
 
 ### What's new
 
+**Channel search.** Find channels by name, description, ID, `@nickname`, or a
+MAX/MaxStat channel link.
+
 **Polls in the API.** Find poll posts with `post_type=poll`.
 Search results and post details identify them with `type=poll`.
 
@@ -418,8 +427,8 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-**Search API totals.** As of December 7, 2026: **736,280 channels**,
-**187,466,357 posts**, **42 categories**.
+**Search API totals.** As of December 14, 2026: **757,771 channels**,
+**195,535,035 posts**, **42 categories**.
 Unfiltered search totals cover public and private channels, and posts including deleted ones.
 [Source: MaxStat API](https://maxstat.ru/api/docs).
 
@@ -471,7 +480,8 @@ other clients, use [`configs/`](configs/). Setup steps are in the Russian sectio
 
 ### Capabilities
 
-- Search and filter MAX channels and publications.
+- Find MAX channels by name, description, ID, `@nickname`, or a MAX/MaxStat
+  channel link; filter channels and publications.
 - Retrieve channel profiles, audience growth, views, reactions, activity, and
   content-format mix.
 - Retrieve post text, attachments, metrics, reaction details, histories, and
@@ -482,6 +492,8 @@ other clients, use [`configs/`](configs/). Setup steps are in the Russian sectio
 See [Инструменты MCP](#инструменты-mcp) for all 15 tools, credit costs, limits, and errors.
 Channel and post IDs are strings;
 search pages contain 1–100 items and `offset + limit` cannot exceed 10,000.
+Pass the channel query in `search_channels.search`. For a card with a known ID,
+use `get_channel` for 1 credit. Channel search costs 3 credits.
 Use `get_post` with `include_forwards=true` to request detected forwards.
 The public API accepts `post_type=poll` to find poll posts. Search results and
 post details can return `poll` in the `type` field.
