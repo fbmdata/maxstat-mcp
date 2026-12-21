@@ -110,7 +110,33 @@ MAX/MaxStat. [Параметры поиска](#параметры-и-огран
 | JetBrains AI Assistant  | MCP-настройки IDE                                       |
 | Claude Desktop          | Локальный мост `mcp-remote`                             |
 | Cline                   | Удалённый Streamable HTTP из `llms-install.md`          |
+| Yandex AI Studio        | [Внешний MCP-сервер](#российские-ии-платформы)          |
+| Timeweb Cloud           | [Инструменты агента](#российские-ии-платформы)          |
+| Just AI Agent Platform  | [Подключение по URL](#российские-ии-платформы)          |
 | Другие клиенты          | Универсальный Streamable HTTP JSON                      |
+
+#### Российские ИИ-платформы
+
+Для подключения нужен [API-токен MaxStat](https://maxstat.ru/dashboard/api).
+Локальная установка не требуется. Инструкции составлены по документации платформ.
+Сквозная проверка в их кабинетах пока не проводилась.
+
+1. Создайте подключение в выбранной платформе по таблице ниже.
+2. Укажите адрес `https://maxstat.ru/api/mcp` и транспорт **Streamable HTTP**.
+3. Сохраните токен в настройках авторизации. Не вставляйте его в URL, чат или инструкции
+   агента. Оставьте подключение приватным. Запросы расходуют общий баланс MaxStat API и MCP.
+
+| Платформа | Где создать подключение | Авторизация |
+| --------- | ----------------------- | ----------- |
+| [Yandex AI Studio](https://aistudio.yandex.ru/ru/docs/ai-studio/operations/mcp-servers/connect-external) | Agent Core → MCP-серверы → Создать MCP-сервер → Внешний MCP-сервер | Токен доступа → заголовок `X-API-Token` |
+| [Timeweb Cloud](https://timeweb.cloud/docs/ai-agents/mcp-server) | ИИ-сервисы → Агенты → MCP-серверы → Добавить → HTTP | Кастомные заголовки → `X-API-Token` |
+| [Just AI Agent Platform](https://docs.agentplatform.just-ai.com/integrations/mcp-servers/) | Создайте подключение MCP по URL и задайте имя коллекции `maxstat` | Выберите учётные данные, передающие `X-API-Token` или `Authorization: Bearer <API_TOKEN>`. Проверьте доступный формат в кабинете. |
+
+Сохраните подключение и добавьте инструменты агента. Для проверки разрешите
+`get_categories` и попросите агента «Вызови инструмент MaxStat для получения категорий
+каналов MAX и покажи первые пять». В истории запуска проверьте вызов инструмента и ответ.
+Если возникла ошибка `401`, проверьте имя заголовка и токен. Для `X-API-Token` префикс
+`Bearer` не нужен.
 
 #### Codex
 
@@ -447,6 +473,14 @@ Unfiltered search totals cover public and private channels, and posts including 
 | Token dashboard | [maxstat.ru/dashboard/api](https://maxstat.ru/dashboard/api) |
 
 ### Install
+
+#### Cloud agents in Russia
+
+Yandex AI Studio, Timeweb Cloud and Just AI Agent Platform document remote MCP connections.
+See the [platform setup guide](#российские-ии-платформы) for menu paths and authentication.
+These instructions have not been tested end to end in the platforms. Keep the connection
+private and store the token in the platform’s credential settings. Enable `get_categories`
+and check the agent’s tool history for a successful call.
 
 #### Codex
 
