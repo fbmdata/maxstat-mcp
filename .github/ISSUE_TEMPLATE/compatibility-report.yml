@@ -22,6 +22,9 @@ body:
         - Windsurf
         - JetBrains AI Assistant
         - Claude Desktop
+        - Yandex AI Studio
+        - Timeweb Cloud
+        - Just AI Agent Platform
         - Другой
     validations:
       required: true

@@ -8,8 +8,16 @@ clone, build, or package is needed. There is no `maxstat-mcp` npm executable.
 ## Prerequisites
 
 1. Create an API token in <https://maxstat.ru/dashboard/api>.
-2. Store it in the `MAXSTAT_API_TOKEN` environment variable.
+2. For Cline, store it in the `MAXSTAT_API_TOKEN` environment variable. For hosted agents,
+   use the credential settings described below.
 3. Keep the token out of logs, chat messages, and repository files.
+
+## Hosted agents
+
+For Yandex AI Studio, Timeweb Cloud and Just AI Agent Platform, follow the
+[cloud setup guide](README.md#российские-ии-платформы). Use the hosted platform’s
+credential settings for the API token. Do not ask the user to paste a token into chat.
+The Cline environment variable syntax below is specific to Cline.
 
 ## Cline configuration
 
