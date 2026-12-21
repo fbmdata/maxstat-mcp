@@ -1,0 +1,61 @@
+{
+  "name": "MaxStat · Публикации MAX за неделю по просмотрам",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Запустить вручную",
+      "id": "77ebe415-d498-4bdb-b7ba-59f72e903b5f",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Публикации MAX за неделю по просмотрам",
+      "id": "067b5d6e-8530-4348-a8c3-cde0c3549101",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "parameters": {
+        "endpointUrl": "https://maxstat.ru/api/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "headerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "search_posts"
+        },
+        "inputMode": "json",
+        "jsonInput": "={\n  \"search\": \"электромобили\",\n  \"limit\": 10,\n  \"order_by\": \"views\",\n  \"order\": \"desc\",\n  \"is_deleted\": false,\n  \"date_from\": \"{{ $today.minus({ days: 7 }).toISODate() }}\",\n  \"date_to\": \"{{ $today.minus({ days: 1 }).toISODate() }}\"\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "position": [
+        260,
+        0
+      ],
+      "notes": "Выберите Header Auth с заголовком X-API-Token. Измените search в JSON. Один поиск стоит 3 кредита.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Запустить вручную": {
+      "main": [
+        [
+          {
+            "node": "Публикации MAX за неделю по просмотрам",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow"
+  }
+}

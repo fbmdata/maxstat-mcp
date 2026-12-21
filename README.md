@@ -132,11 +132,49 @@ MAX/MaxStat. [Параметры поиска](#параметры-и-огран
 | [Timeweb Cloud](https://timeweb.cloud/docs/ai-agents/mcp-server) | ИИ-сервисы → Агенты → MCP-серверы → Добавить → HTTP | Кастомные заголовки → `X-API-Token` |
 | [Just AI Agent Platform](https://docs.agentplatform.just-ai.com/integrations/mcp-servers/) | Создайте подключение MCP по URL и задайте имя коллекции `maxstat` | Выберите учётные данные, передающие `X-API-Token` или `Authorization: Bearer <API_TOKEN>`. Проверьте доступный формат в кабинете. |
 
+В Yandex AI Studio также доступен
+[готовый шаблон MaxStat](https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/mcp-hub/templates#maxstat).
+Для него нужен тот же API-токен.
+
 Сохраните подключение и добавьте инструменты агента. Для проверки разрешите
 `get_categories` и попросите агента «Вызови инструмент MaxStat для получения категорий
 каналов MAX и покажи первые пять». В истории запуска проверьте вызов инструмента и ответ.
 Если возникла ошибка `401`, проверьте имя заголовка и токен. Для `X-API-Token` префикс
 `Bearer` не нужен.
+
+#### n8n
+
+Скачайте JSON нужного сценария и выберите **Import from File** в меню рабочего процесса.
+
+- [Каналы по числу подписчиков](workflows/maxstat-channels.json) — до 10 каналов по теме.
+- [Публикации по просмотрам](workflows/maxstat-posts.json) — до 10 доступных публикаций
+  за семь завершённых календарных дней по Москве. Сортировка по общему числу просмотров
+  публикации, не по приросту за неделю.
+
+Откройте узел **MCP Client**. В **Header Auth** создайте или выберите учётные данные
+с именем заголовка `X-API-Token` и значением из [кабинета](https://maxstat.ru/dashboard/api).
+В JSON измените `search` с «электромобили» на свою тему. В сценарии публикаций сохраните
+выражения дат. Нажмите **Execute Workflow** и откройте результат узла MCP Client.
+Один запуск выполняет один поиск за 3 кредита. Расписания и рассылки выключены.
+Если узел не распознан, проверьте наличие обычного MCP Client версии 1.1 в вашей сборке.
+
+Оба файла проверены в n8n 2.50.17. Импорт выполнен с исходными настройками.
+Для проверки вызовов и дат использован локальный MCP-сервер без авторизации.
+
+#### Salebot и Альбато
+
+Инструкции основаны на документации платформ. Сквозная проверка в кабинетах не проводилась.
+
+- [Salebot](https://www.salebot.pro/docs/api-mcp-service-integration) — создайте внешнее
+  MCP-подключение к `https://maxstat.ru/api/mcp`. Используйте защищённое поле для
+  `X-API-Token`. Если такого поля нет, уточните способ у поддержки. Проверьте список
+  инструментов через `connector_actions` и вызовите `get_categories` через `connector_call`.
+  Для публичного бота ограничьте доступ к платным поискам и данным аккаунта.
+- [Альбато](https://help.albato.ru/ru/article/konstruktor-integracij-vstuplenie-xswgep/) —
+  в конструкторе приложений создайте REST-подключение с заголовком `X-API-Token`.
+  Проверьте его запросом `GET https://maxstat.ru/api/v1/channels/categories`.
+  Для поиска каналов добавьте действие `GET https://maxstat.ru/api/v1/channels`
+  с параметрами `search` и `limit`. Публикация приложения в каталоге требует модерации.
 
 #### Codex
 
@@ -473,6 +511,14 @@ Unfiltered search totals cover public and private channels, and posts including 
 | Token dashboard | [maxstat.ru/dashboard/api](https://maxstat.ru/dashboard/api) |
 
 ### Install
+
+#### Automation workflows
+
+Import the [channel search](workflows/maxstat-channels.json) or
+[weekly post search](workflows/maxstat-posts.json) into n8n. Select Header Auth
+with `X-API-Token` in MCP Client, edit `search` and run manually. Each run costs
+3 credits. The weekly search covers the previous seven complete days in Moscow.
+See [setup instructions](#n8n) and [Salebot and Albato](#salebot-и-альбато).
 
 #### Cloud agents in Russia
 

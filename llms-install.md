@@ -19,6 +19,12 @@ For Yandex AI Studio, Timeweb Cloud and Just AI Agent Platform, follow the
 credential settings for the API token. Do not ask the user to paste a token into chat.
 The Cline environment variable syntax below is specific to Cline.
 
+## Automation
+
+For [n8n workflows](README.md#n8n), import the JSON and bind Header Auth in n8n.
+Never embed a token in exported JSON. Each manual search uses 3 credits.
+[Salebot and Albato](README.md#salebot-и-альбато) use MCP and REST respectively.
+
 ## Cline configuration
 
 Add this server to Cline's MCP settings:
