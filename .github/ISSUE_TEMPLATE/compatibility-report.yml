@@ -25,6 +25,8 @@ body:
         - Yandex AI Studio
         - Timeweb Cloud
         - Just AI Agent Platform
+        - n8n
+        - Salebot
         - Другой
     validations:
       required: true

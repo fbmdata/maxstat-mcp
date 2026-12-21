@@ -1,0 +1,61 @@
+{
+  "name": "MaxStat · Каналы MAX по числу подписчиков",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Запустить вручную",
+      "id": "6d0acee8-e983-4984-a004-9fb1cd819ea0",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Каналы MAX по числу подписчиков",
+      "id": "15b0ed83-d7b9-46a7-beba-ec17ce341e73",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "parameters": {
+        "endpointUrl": "https://maxstat.ru/api/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "headerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "search_channels"
+        },
+        "inputMode": "json",
+        "jsonInput": "{\n  \"search\": \"электромобили\",\n  \"limit\": 10,\n  \"order_by\": \"subscribers\",\n  \"order\": \"desc\"\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "position": [
+        260,
+        0
+      ],
+      "notes": "Выберите Header Auth с заголовком X-API-Token. Измените search в JSON. Один поиск стоит 3 кредита.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Запустить вручную": {
+      "main": [
+        [
+          {
+            "node": "Каналы MAX по числу подписчиков",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow"
+  }
+}
