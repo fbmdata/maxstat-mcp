@@ -31,8 +31,8 @@
 **Поиск каналов.** Ищите по названию, описанию, ID, нику `@name` или ссылке
 MAX/MaxStat. [Параметры поиска](#параметры-и-ограничения-данных).
 
-**Опросы в API.** Ищите публикации с опросами по фильтру `post_type=poll`.
-В результатах поиска и карточке публикации они имеют тип `poll`.
+**Типы публикаций.** Фильтр `post_type` принимает строку. Среди известных
+значений в схеме есть `control` и `call`.
 
 **Мониторинг и уведомления.** Отслеживайте каналы и ключевые фразы в публикациях
 и комментариях MAX. Получайте события в MAX, Telegram или на Webhook.
@@ -68,10 +68,10 @@ MAX/MaxStat. [Параметры поиска](#параметры-и-огран
 
 **Индекс поиска API.**
 
-| На 14 декабря 2026 года |           Всего |
+| На 21 декабря 2026 года |           Всего |
 | ----------------------- | --------------: |
-| Каналы MAX              |     **757 771** |
-| Публикации              | **195 535 035** |
+| Каналы MAX              |     **768 359** |
+| Публикации              | **203 162 965** |
 | Категории               |          **42** |
 
 Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
@@ -299,8 +299,11 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 - `search_posts` поддерживает `is_deleted`: `true` — удалённые публикации,
   `false` — доступные, без параметра — обе группы. В карточке есть
   `is_deleted`, `deleted_at` и `text_links`; позиции ссылок — в единицах UTF-16.
-- В публичном API фильтр `post_type=poll` выбирает публикации с опросами.
-  В результатах поиска и карточке публикации поле `type` может содержать `poll`.
+- Передавайте тип строкой в `post_type` для `search_posts` или `GET /api/v1/posts`.
+  Среди известных значений есть `poll`, `control` и `call`. Опустите `post_type`,
+  чтобы искать по всем типам. Поиск стоит 3 кредита.
+- В REST-результатах поиска и карточке публикации `type` — обязательная строка.
+  Если встретится незнакомый тип, сохраните исходное значение.
 - `get_account_usage` возвращает `items`, от новых к старым; `limit` — 1–100,
   `offset` — от 0. `request_id` связывает списание с запросом.
 
@@ -414,8 +417,8 @@ MCP и API расходуют общий баланс кредитов. Тари
 **Channel search.** Find channels by name, description, ID, `@nickname`, or a
 MAX/MaxStat channel link.
 
-**Polls in the API.** Find poll posts with `post_type=poll`.
-Search results and post details identify them with `type=poll`.
+**Post types.** The `post_type` filter accepts a string. The schema lists
+`control` and `call` among its known values.
 
 **Monitoring and notifications.** Track channels and keyword matches in MAX
 posts and comments. Receive events in MAX, Telegram, or through a webhook.
@@ -427,8 +430,8 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-**Search API totals.** As of December 14, 2026: **757,771 channels**,
-**195,535,035 posts**, **42 categories**.
+**Search API totals.** As of December 21, 2026: **768,359 channels**,
+**203,162,965 posts**, **42 categories**.
 Unfiltered search totals cover public and private channels, and posts including deleted ones.
 [Source: MaxStat API](https://maxstat.ru/api/docs).
 
@@ -495,8 +498,11 @@ search pages contain 1–100 items and `offset + limit` cannot exceed 10,000.
 Pass the channel query in `search_channels.search`. For a card with a known ID,
 use `get_channel` for 1 credit. Channel search costs 3 credits.
 Use `get_post` with `include_forwards=true` to request detected forwards.
-The public API accepts `post_type=poll` to find poll posts. Search results and
-post details can return `poll` in the `type` field.
+Pass a type string in `post_type` for `search_posts` or `GET /api/v1/posts`.
+Known values include `poll`, `control`, and `call`. Omit `post_type` to search
+across all types. A search costs 3 credits.
+In REST responses, `type` is a required string in search results and post
+details. Preserve the original value when you encounter an unfamiliar type.
 
 ### Monitoring and webhooks
 
