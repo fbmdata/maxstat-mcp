@@ -28,11 +28,13 @@
 
 ### Что нового
 
-**Поиск каналов.** Ищите по названию, описанию, ID, нику `@name` или ссылке
-MAX/MaxStat. [Параметры поиска](#параметры-и-ограничения-данных).
+**Отбор каналов.** Фильтруйте и сортируйте каналы по просмотрам, ERR, росту
+за 30 дней, упоминаниям и доле рекламы. Поиск стоит 3 кредита.
+[Показатели и ограничения](#фильтры-и-сортировка-каналов).
 
-**Типы публикаций.** Фильтр `post_type` принимает строку. Среди известных
-значений в схеме есть `control` и `call`.
+**Метрики публикаций.** Сравнивайте просмотры, лайки и комментарии через
+24 часа и 7 дней в REST-полях `at_24h` и `at_7d`.
+[Состояние и точность замеров](#метрики-и-ссылки-публикаций).
 
 **Мониторинг и уведомления.** Отслеживайте каналы и ключевые фразы в публикациях
 и комментариях MAX. Получайте события в MAX, Telegram или на Webhook.
@@ -44,10 +46,10 @@ MAX/MaxStat. [Параметры поиска](#параметры-и-огран
 
 | Область             | Какие данные возвращает MCP                                                                                                                 |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Поиск каналов       | Название, описание, ID, ник `@name` или ссылка MAX/MaxStat; фильтры по категории, доступу, аудитории и числу публикаций; сортировка         |
+| Поиск каналов       | Текст, ID, ник или ссылка MAX/MaxStat, фильтры по категории, доступу, аудитории, просмотрам, росту и другим показателям                     |
 | Карточка канала     | ID, название, описание, аватар, URL, публичный или закрытый доступ, подписчики, публикации, категории, даты и статус РКН, когда он доступен |
 | Динамика аудитории  | Дневные значения, минимум, максимум, абсолютный и процентный рост за выбранный период                                                       |
-| Просмотры и реакции | Суммарные, средние и максимальные значения на публикацию и дневная история                                                                  |
+| Просмотры и реакции | Суммарные, средние и максимальные значения на публикацию и текущие показатели по дням выхода публикаций                                     |
 | Активность канала   | Число публикаций, дневная история и распределение по тексту, фото, видео, файлам и другим форматам                                          |
 | Поиск публикаций    | Поиск по тексту, каналу, формату и датам; сортировка по просмотрам и реакциям                                                               |
 | Карточка публикации | Текст и ссылки в нём, URL, вложения, просмотры, реакции, даты, признак удаления и источник пересылки                                        |
@@ -68,10 +70,10 @@ MAX/MaxStat. [Параметры поиска](#параметры-и-огран
 
 **Индекс поиска API.**
 
-| На 21 декабря 2026 года |           Всего |
+| На 28 декабря 2026 года |           Всего |
 | ----------------------- | --------------: |
-| Каналы MAX              |     **768 359** |
-| Публикации              | **203 162 965** |
+| Каналы MAX              |     **789 388** |
+| Публикации              | **211 569 298** |
 | Категории               |          **42** |
 
 Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
@@ -321,8 +323,8 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 | Инструмент                | Что возвращает                                                    | Кредиты |
 | ------------------------- | ----------------------------------------------------------------- | ------: |
 | `get_channel_subscribers` | Минимум, максимум, абсолютный и процентный рост и дневную историю |       5 |
-| `get_channel_views`       | Суммарные, средние и максимальные просмотры и дневную историю     |       5 |
-| `get_channel_likes`       | Суммарные, средние и максимальные реакции и дневную историю       |       5 |
+| `get_channel_views`       | Просмотры всего, среднее, максимум и по дням выхода публикаций    |       5 |
+| `get_channel_likes`       | Реакции всего, среднее, максимум и по дням выхода публикаций      |       5 |
 | `get_channel_posts`       | Число публикаций, форматы и дневную историю активности            |       5 |
 
 #### Аналитика публикаций
@@ -350,10 +352,10 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 - В `search_channels.search` передавайте название, текст описания, ID канала,
   ник `@name` или ссылку на канал в MAX/MaxStat. Карточку по известному ID
   получайте через `get_channel` за 1 кредит. Поиск стоит 3 кредита.
-- `search_channels` сортирует по `subscribers`, `posts`, `date` или `score`.
-  Для рейтинга по росту сначала получите кандидатов, затем запросите
-  `get_channel_subscribers` за один период и отсортируйте их сами. Рейтинг
-  охватывает только выбранные каналы.
+- Для рейтинга по росту за 30 дней передайте в `search_channels`
+  `order_by=growth_d30_pct` и `order=desc`. Для своего периода получите
+  `get_channel_subscribers` по каждому кандидату за 5 кредитов и сравните
+  рост за одинаковые даты.
 - Даты `date_from` и `date_to` задаются как `YYYY-MM-DD`, обе границы включены.
   Истории каналов без дат используют последние 30 дней. Задавайте обе даты
   явно для сравнения; отсутствие снимков не означает нулевую аудиторию.
@@ -370,6 +372,65 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
   Если встретится незнакомый тип, сохраните исходное значение.
 - `get_account_usage` возвращает `items`, от новых к старым; `limit` — 1–100,
   `offset` — от 0. `request_id` связывает списание с запросом.
+
+#### Фильтры и сортировка каналов
+
+В `search_channels` и `GET /api/v1/channels` добавьте к имени показателя
+`_min` или `_max`, чтобы задать границы. Для сортировки передайте имя в
+`order_by` и направление `asc` или `desc` в `order`. Поиск стоит 3 кредита.
+
+| Что означает | Показатель |
+| ------------ | ---------- |
+| Медиана просмотров через 24 часа для публикаций за 30 дней | `first_day_views_median` |
+| Средние просмотры через 24 часа к числу подписчиков, % | `first_day_err` |
+| Медиана просмотров через 7 дней для публикаций за 30 дней | `typical_views_median` |
+| Лайки к просмотрам через 7 дней, % | `typical_er_likes` |
+| Прирост подписчиков за 30 дней, %, при оттоке отрицательный | `growth_d30_pct` |
+| Число каналов, упомянувших канал за 30 дней | `mentions_channels` |
+| Доля публикаций с рекламной маркировкой за 30 дней, % | `ads_share` |
+| Доля каналов той же категории и близкого размера с меньшей медианой просмотров за 24 часа, % | `peers_percentile` |
+
+Например, `growth_d30_pct_min=10`, `order_by=growth_d30_pct` и `order=desc`
+отберут каналы с ростом от 10% за 30 дней и упорядочат их по убыванию роста.
+Также доступны сортировки `subscribers`, `posts`, `date` и `score`.
+
+Показатели пересчитываются раз в сутки. Фильтр исключает каналы без нужного
+показателя, сортировка ставит их в конец. Значения этих показателей в ответ
+поиска не входят.
+
+#### Метрики и ссылки публикаций
+
+В REST-результатах `GET /api/v1/posts` и карточке
+`GET /api/v1/posts/{post_id}` обязательные объекты `at_24h` и `at_7d` описывают просмотры,
+лайки и комментарии через 24 часа и 7 дней после выхода публикации.
+Поиск стоит 3 кредита, карточка — 1 кредит.
+
+Проверяйте `state` каждого замера. Значение `measured` означает, что данные
+получены, `pending` — срок ещё не наступил или замер ожидается,
+`missed` — замер вовремя не получен. Пустые значения метрик сохраняйте как
+неизвестные.
+
+`gap_minutes` показывает интервал между замерами, по которым получены
+значения. Чем он меньше, тем точнее результат. Признак `within_tolerance`
+показывает, достаточно ли точности для метрик канала. Допустимый интервал —
+до 12 часов для `at_24h` и до 48 часов для `at_7d`.
+
+- `comments` — текущее число комментариев. Значение `0` означает отсутствие
+  комментариев или неизвестное количество.
+- `erid` — список меток рекламной маркировки. Непустой список означает
+  рекламную публикацию.
+- `mentioned_channels` — упомянутые в тексте и ссылках каналы MaxStat,
+  кроме собственного канала публикации. Список отсортирован по убыванию аудитории.
+- `forwarded_from_channel` — канал исходной публикации для репоста или ответа.
+  Пустое значение возможно, если оригинала нет в MaxStat или канал нельзя
+  определить однозначно.
+
+У публикаций до 13 сентября 2026 года `erid` и `mentioned_channels` равны
+`null`, поскольку эти сведения не определялись. Ссылки на каналы содержат
+строковый `id`, `name`, `url` и `avatar`.
+
+Истории `get_channel_views` и `get_channel_likes` группируют текущие показатели
+публикаций по дням их выхода.
 
 #### Ошибки и диагностика
 
@@ -478,11 +539,12 @@ MCP и API расходуют общий баланс кредитов. Тари
 
 ### What's new
 
-**Channel search.** Find channels by name, description, ID, `@nickname`, or a
-MAX/MaxStat channel link.
+**Channel selection.** Filter and sort channels by views, ERR, 30-day growth,
+mentions, and ad share. Each search costs 3 credits.
 
-**Post types.** The `post_type` filter accepts a string. The schema lists
-`control` and `call` among its known values.
+**Post metrics.** Compare views, likes, and comments after 24 hours and 7 days
+in the REST fields `at_24h` and `at_7d`. Check each measurement's state and
+precision.
 
 **Monitoring and notifications.** Track channels and keyword matches in MAX
 posts and comments. Receive events in MAX, Telegram, or through a webhook.
@@ -494,8 +556,8 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-**Search API totals.** As of December 21, 2026: **768,359 channels**,
-**203,162,965 posts**, **42 categories**.
+**Search API totals.** As of December 28, 2026: **789,388 channels**,
+**211,569,298 posts**, **42 categories**.
 Unfiltered search totals cover public and private channels, and posts including deleted ones.
 [Source: MaxStat API](https://maxstat.ru/api/docs).
 
@@ -577,12 +639,36 @@ Channel and post IDs are strings;
 search pages contain 1–100 items and `offset + limit` cannot exceed 10,000.
 Pass the channel query in `search_channels.search`. For a card with a known ID,
 use `get_channel` for 1 credit. Channel search costs 3 credits.
+For 30-day growth, pass `order_by=growth_d30_pct` and `order=desc` to
+`search_channels`. Set bounds with `growth_d30_pct_min` and
+`growth_d30_pct_max`. The same filter and sort pattern applies to
+`first_day_views_median`, `first_day_err`, `typical_views_median`,
+`typical_er_likes`, `mentions_channels`, `ads_share`, and `peers_percentile`.
+Metrics update daily. Filters exclude channels without a metric, while sorting
+places them last. Search responses omit these metric values.
+For a custom period, retrieve each candidate's `get_channel_subscribers`
+history for the same dates at 5 credits per channel.
 Use `get_post` with `include_forwards=true` to request detected forwards.
 Pass a type string in `post_type` for `search_posts` or `GET /api/v1/posts`.
 Known values include `poll`, `control`, and `call`. Omit `post_type` to search
 across all types. A search costs 3 credits.
 In REST responses, `type` is a required string in search results and post
 details. Preserve the original value when you encounter an unfamiliar type.
+
+REST post search and detail responses contain required `at_24h` and `at_7d`
+objects with views, likes, and comments. Check `state` (`measured`, `pending`,
+or `missed`) and preserve nulls as unknown. `gap_minutes` is the interval
+between measurements used to derive the values. When true, `within_tolerance`
+marks sufficient precision for channel metrics, using maximum gaps of
+12 hours for `at_24h` and 48 hours for `at_7d`.
+The current `comments` value of `0` means either none or unknown.
+A nonempty `erid` list identifies ad labels. `mentioned_channels` lists
+other MaxStat channels mentioned in text or links, sorted by audience.
+Both fields are `null` for posts before September 13, 2026.
+`forwarded_from_channel` identifies the original channel for a repost or reply.
+It may be null when the original is absent from MaxStat or its channel is ambiguous.
+Channel references contain string `id`, `name`, `url`, and `avatar` fields.
+Channel view and like histories group current post totals by publication day.
 
 ### Monitoring and webhooks
 

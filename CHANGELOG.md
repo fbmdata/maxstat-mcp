@@ -7,6 +7,10 @@ see [MaxStat updates](UPDATES.md) (Russian).
 
 ### Changed
 
+- Documented metric filters and sorting in channel search, REST post measurements
+  and channel references, and the publication-day meaning of channel histories.
+- Updated agent guides to use 30-day growth sorting and distinguish missing
+  measurements from zero values.
 - Documented the open string values for the `post_type` filter and REST `type`
   field, including the known values `control` and `call`.
 - Clarified channel search in README and agent guides: name or description text,
