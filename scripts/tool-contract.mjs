@@ -4,6 +4,7 @@ export const TOOL_CREDITS = Object.freeze({
   get_channel: 1,
   add_channel: 0,
   search_posts: 3,
+  get_channel_metrics: 5,
   get_channel_subscribers: 5,
   get_channel_views: 5,
   get_channel_likes: 5,

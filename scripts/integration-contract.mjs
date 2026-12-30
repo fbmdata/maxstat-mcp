@@ -9,7 +9,7 @@ import { validateIndexStats, updateReadmeIndexStats, validateDemoIndexStats } fr
 
 const execFileAsync = promisify(execFile);
 
-export const RELEASE_VERSION = "1.2.4";
+export const RELEASE_VERSION = "1.3.0";
 export const MCP_URL = "https://maxstat.ru/api/mcp";
 export const TOKEN_HEADER = "X-API-Token";
 export const TOKEN_ENV = "MAXSTAT_API_TOKEN";

@@ -226,7 +226,7 @@ test("release-bearing manifests must use the same version", async (t) => {
   assert(
     errors.some(
       (error) =>
-        error.includes("gemini-extension.json") && error.includes("1.2.4"),
+        error.includes("gemini-extension.json") && error.includes("1.3.0"),
     ),
   );
 });

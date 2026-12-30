@@ -1,7 +1,7 @@
 {
   "name": "maxstat-mcp",
-  "version": "1.2.4",
-  "description": "Поиск каналов и публикаций MAX, аудитория, просмотры и реакции / Search MAX channels and posts; compare audience, views and reactions.",
+  "version": "1.3.0",
+  "description": "Поиск каналов и публикаций MAX, показатели каналов на дату / Search MAX channels and posts, get channel metrics by date.",
   "settings": [
     {
       "name": "MaxStat API token",
