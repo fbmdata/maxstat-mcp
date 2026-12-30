@@ -3,10 +3,13 @@
 Changes to the public MaxStat MCP integration. For service and public API news,
 see [MaxStat updates](UPDATES.md) (Russian).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-30
 
 ### Changed
 
+- Updated the integration contract, agent guides and demo for 16 tools.
+- Documented metric dates, method versions, coverage, missing values and 404 reasons.
+- Aligned post labels, mentions and measurement precision with the current API.
 - Documented metric filters and sorting in channel search, REST post measurements
   and channel references, and the publication-day meaning of channel histories.
 - Updated agent guides to use 30-day growth sorting and distinguish missing
@@ -17,12 +20,13 @@ see [MaxStat updates](UPDATES.md) (Russian).
   channel ID, `@nickname`, and MAX/MaxStat channel links.
 
 - Rewrote descriptions, setup guides, plugin text, and demo captions in plain language.
-- Updated the index snapshot to November 8, 2026: 672,837 channels,
-  155,837,316 posts, and 42 categories.
+- Refreshed the API search index snapshot and demo.
 - Updated both README languages and the demo from the same dated snapshot.
 
 ### Added
 
+- `get_channel_metrics` for dated channel metrics at 5 credits per call.
+- A guide to growth, views, engagement, marked ads, mentions and peer comparisons.
 - API-token authentication for counter and schema requests. Index figures now
   come from unfiltered API search totals, including deleted posts.
 - Documented the public API's `post_type=poll` filter and `type=poll` responses

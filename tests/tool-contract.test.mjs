@@ -16,6 +16,7 @@ function publicApi() {
     ["get_channel", "1 кредит"],
     ["add_channel", "бесплатно"],
     ["search_posts", "3 кредита"],
+    ["get_channel_metrics", "5 кредитов"],
     ["get_channel_subscribers", "5 кредитов"],
     ["get_channel_views", "5 кредитов"],
     ["get_channel_likes", "5 кредитов"],
@@ -35,9 +36,23 @@ function publicApi() {
   };
 }
 
-test("the public API contract accepts all 15 operations and their costs", async () => {
+test("the public API contract accepts all 16 operations and their costs", async () => {
   const { validatePublicApi } = await loadContract();
   assert.deepEqual(validatePublicApi(publicApi()), []);
+});
+
+test("dated channel metrics remain required in the public API", async () => {
+  const { validatePublicApi } = await loadContract();
+  const schema = publicApi();
+  delete schema.paths["/get_channel_metrics"];
+  assert(validatePublicApi(schema).some((error) => error.includes("missing") && error.includes("get_channel_metrics")));
+});
+
+test("dated channel metrics retain their 5-credit cost", async () => {
+  const { validatePublicApi } = await loadContract();
+  const schema = publicApi();
+  schema.paths["/get_channel_metrics"].get.summary = "Показатели канала · 1 кредит";
+  assert(validatePublicApi(schema).some((error) => error.includes("get_channel_metrics") && error.includes("credits")));
 });
 
 test("a billing subscription remains required when webhook subscriptions are absent", async () => {
@@ -94,5 +109,5 @@ test("tool counts are checked in Russian, English, and badges", async () => {
   for (const content of ["21 инструмент", "21 инструмента", "21 инструментов", "21 MCP tools", "21 MaxStat tools", "MCP_tools-21-4830E6"]) {
     assert(validateDeclaredToolCounts(content).length > 0, content);
   }
-  assert.deepEqual(validateDeclaredToolCounts("15 инструментов · 15 MCP tools · MCP_tools-15-4830E6"), []);
+  assert.deepEqual(validateDeclaredToolCounts("16 инструментов · 16 MCP tools · MCP_tools-16-4830E6"), []);
 });

@@ -1,8 +1,8 @@
 # MaxStat MCP
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-4830E6)](https://modelcontextprotocol.io/)
-[![Tools](https://img.shields.io/badge/MCP_tools-15-4830E6)](#инструменты-mcp)
-[![Version](https://img.shields.io/badge/release-1.2.4-4830E6)](CHANGELOG.md)
+[![Tools](https://img.shields.io/badge/MCP_tools-16-4830E6)](#инструменты-mcp)
+[![Version](https://img.shields.io/badge/release-1.3.0-4830E6)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-live-2EA44F)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.fbmdata%2Fmaxstat-mcp)
 [![Glama](https://img.shields.io/badge/Glama-listed-2EA44F)](https://glama.ai/mcp/connectors/io.github.fbmdata/maxstat-mcp)
@@ -15,7 +15,7 @@
 
 [Получить API-токен](https://maxstat.ru/dashboard/api) ·
 [Подключить MaxStat MCP](#быстрый-старт) ·
-[15 инструментов MCP](#инструменты-mcp) ·
+[16 инструментов MCP](#инструменты-mcp) ·
 [Что нового в MaxStat](UPDATES.md) ·
 [Установка через AI-агента](llms-install.md)
 
@@ -27,6 +27,11 @@
 ## Русский
 
 ### Что нового
+
+**Показатели канала на дату.** Получайте рост аудитории, просмотры, ERR, ER,
+рекламу, упоминания и сравнение с похожими каналами через
+`get_channel_metrics`. Один вызов стоит 5 кредитов.
+[Поля, даты и ограничения](docs/channel-metrics.md).
 
 **Отбор каналов.** Фильтруйте и сортируйте каналы по просмотрам, ERR, росту
 за 30 дней, упоминаниям и доле рекламы. Поиск стоит 3 кредита.
@@ -70,10 +75,10 @@
 
 **Индекс поиска API.**
 
-| На 28 декабря 2026 года |           Всего |
+| На 30 декабря 2026 года |           Всего |
 | ----------------------- | --------------: |
-| Каналы MAX              |     **789 388** |
-| Публикации              | **211 569 298** |
+| Каналы MAX              |     **796 567** |
+| Публикации              | **213 891 787** |
 | Категории               |          **42** |
 
 Итоги поиска без фильтров: публичные и приватные каналы, публикации включая удалённые.
@@ -88,7 +93,7 @@
    [личном кабинете MaxStat API](https://maxstat.ru/dashboard/api).
 2. Не публикуйте токен и не добавляйте его в Git.
 3. Выберите платформу ниже.
-4. Перезапустите клиент и проверьте, что доступны 15 инструментов MaxStat.
+4. Перезапустите клиент и проверьте, что доступны 16 инструментов MaxStat.
 
 | Параметр             | Значение                     |
 | -------------------- | ---------------------------- |
@@ -323,6 +328,7 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 | Инструмент                | Что возвращает                                                    | Кредиты |
 | ------------------------- | ----------------------------------------------------------------- | ------: |
 | `get_channel_subscribers` | Минимум, максимум, абсолютный и процентный рост и дневную историю |       5 |
+| `get_channel_metrics`     | Показатели канала на дату, методику и покрытие данных             |       5 |
 | `get_channel_views`       | Просмотры всего, среднее, максимум и по дням выхода публикаций    |       5 |
 | `get_channel_likes`       | Реакции всего, среднее, максимум и по дням выхода публикаций      |       5 |
 | `get_channel_posts`       | Число публикаций, форматы и дневную историю активности            |       5 |
@@ -356,6 +362,9 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
   `order_by=growth_d30_pct` и `order=desc`. Для своего периода получите
   `get_channel_subscribers` по каждому кандидату за 5 кредитов и сравните
   рост за одинаковые даты.
+- Для значений показателей на дату используйте `get_channel_metrics`
+  за 5 кредитов. Сравнивайте каналы на одну дату с одинаковой
+  `metrics.version` и учитывайте периоды из ответа.
 - Даты `date_from` и `date_to` задаются как `YYYY-MM-DD`, обе границы включены.
   Истории каналов без дат используют последние 30 дней. Задавайте обе даты
   явно для сравнения; отсутствие снимков не означает нулевую аудиторию.
@@ -372,6 +381,29 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
   Если встретится незнакомый тип, сохраните исходное значение.
 - `get_account_usage` возвращает `items`, от новых к старым; `limit` — 1–100,
   `offset` — от 0. `request_id` связывает списание с запросом.
+
+#### Показатели канала на дату
+
+Передайте строковый `channel_id` в `get_channel_metrics` или
+`GET /api/v1/channels/{channel_id}/metrics`. В `date` укажите `YYYY-MM-DD`
+или опустите параметр для последней доступной даты. Один вызов стоит 5 кредитов.
+
+Ответ содержит шесть групп показателей.
+
+- `growth` — абсолютный и процентный прирост за день, 7 и 30 дней.
+- `typical` — просмотры, ERR и ER через 7 дней после публикации.
+- `first_day` — просмотры и ERR через 24 часа, разбивка по форматам,
+  сравнение с предыдущим периодом.
+- `ads` — число, доля и просмотры публикаций с рекламной маркировкой.
+- `mentions` — упоминания в постах и комментариях, реклама и пересылки.
+- `peers` — сравнение с каналами той же категории и близкого размера.
+
+Проверяйте `date`, `metrics.version`, периоды `window` и число замеров.
+При недостатке данных показатель равен `null`, причину показывают
+`reason` или `*_reason`. В `coverage` указан объём данных для расчёта упоминаний.
+Границы доступной истории — `history_start` и `latest_date`.
+
+[Полный справочник, пропуски и ошибки](docs/channel-metrics.md).
 
 #### Фильтры и сортировка каналов
 
@@ -394,9 +426,8 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 отберут каналы с ростом от 10% за 30 дней и упорядочат их по убыванию роста.
 Также доступны сортировки `subscribers`, `posts`, `date` и `score`.
 
-Показатели пересчитываются раз в сутки. Фильтр исключает каналы без нужного
-показателя, сортировка ставит их в конец. Значения этих показателей в ответ
-поиска не входят.
+Фильтр исключает каналы без нужного показателя, сортировка ставит их в конец.
+Значения этих показателей получайте через `get_channel_metrics`.
 
 #### Метрики и ссылки публикаций
 
@@ -412,8 +443,7 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
 
 `gap_minutes` показывает интервал между замерами, по которым получены
 значения. Чем он меньше, тем точнее результат. Признак `within_tolerance`
-показывает, достаточно ли точности для метрик канала. Допустимый интервал —
-до 12 часов для `at_24h` и до 48 часов для `at_7d`.
+показывает, достаточно ли точности для показателей канала.
 
 - `comments` — текущее число комментариев. Значение `0` означает отсутствие
   комментариев или неизвестное количество.
@@ -425,8 +455,8 @@ gemini extensions install https://github.com/fbmdata/maxstat-mcp
   Пустое значение возможно, если оригинала нет в MaxStat или канал нельзя
   определить однозначно.
 
-У публикаций до 13 сентября 2026 года `erid` и `mentioned_channels` равны
-`null`, поскольку эти сведения не определялись. Ссылки на каналы содержат
+В `erid` и `mentioned_channels` значение `null` означает отсутствие данных,
+пустой список — отсутствие меток или упоминаний. Ссылки на каналы содержат
 строковый `id`, `name`, `url` и `avatar`.
 
 Истории `get_channel_views` и `get_channel_likes` группируют текущие показатели
@@ -502,6 +532,12 @@ Webhook. Для Webhook нужен публичный HTTPS-адрес с дей
 ### Примеры запросов
 
 ```text
+Сравни выбранные каналы через get_channel_metrics на одну доступную дату.
+Покажи рост за 30 дней, медианы просмотров через 24 часа и 7 дней, ERR,
+долю рекламы и упоминания. Укажи версию методики, периоды и причины пропусков.
+```
+
+```text
 Найди 20 технологических каналов MAX с максимальным приростом подписчиков за
 последние 30 дней. Верни ссылки, текущую аудиторию и процент роста.
 ```
@@ -539,6 +575,10 @@ MCP и API расходуют общий баланс кредитов. Тари
 
 ### What's new
 
+**Channel metrics by date.** Use `get_channel_metrics` for audience growth,
+views, ERR, ER, marked ads, mentions, and peer comparisons. Each call costs
+5 credits. [Fields, dates, and limits](docs/channel-metrics.md) (Russian).
+
 **Channel selection.** Filter and sort channels by views, ERR, 30-day growth,
 mentions, and ad share. Each search costs 3 credits.
 
@@ -556,8 +596,8 @@ Search MAX channels and posts, compare audience growth, views and reactions,
 and find forwards from your AI client.
 <!-- maxstat:index:en:start -->
 
-**Search API totals.** As of December 28, 2026: **789,388 channels**,
-**211,569,298 posts**, **42 categories**.
+**Search API totals.** As of December 30, 2026: **796,567 channels**,
+**213,891,787 posts**, **42 categories**.
 Unfiltered search totals cover public and private channels, and posts including deleted ones.
 [Source: MaxStat API](https://maxstat.ru/api/docs).
 
@@ -634,7 +674,7 @@ other clients, use [`configs/`](configs/). Setup steps are in the Russian sectio
 - Add a MAX channel to the collection queue; this does not create monitoring.
 - Inspect the active MaxStat plan, credit balance, and request-level usage.
 
-See [Инструменты MCP](#инструменты-mcp) for all 15 tools, credit costs, limits, and errors.
+See [Инструменты MCP](#инструменты-mcp) for all 16 tools, credit costs, limits, and errors.
 Channel and post IDs are strings;
 search pages contain 1–100 items and `offset + limit` cannot exceed 10,000.
 Pass the channel query in `search_channels.search`. For a card with a known ID,
@@ -644,8 +684,15 @@ For 30-day growth, pass `order_by=growth_d30_pct` and `order=desc` to
 `growth_d30_pct_max`. The same filter and sort pattern applies to
 `first_day_views_median`, `first_day_err`, `typical_views_median`,
 `typical_er_likes`, `mentions_channels`, `ads_share`, and `peers_percentile`.
-Metrics update daily. Filters exclude channels without a metric, while sorting
-places them last. Search responses omit these metric values.
+Filters exclude channels without a metric, while sorting places them last.
+Retrieve metric values through `get_channel_metrics` for 5 credits per channel.
+Pass a string `channel_id` and an optional `date` in `YYYY-MM-DD` format.
+Omit `date` for the latest available snapshot. Compare the same date,
+`metrics.version`, and the windows returned by each metric group.
+The response includes `growth`, `typical`, `first_day`, `ads`, `mentions`,
+and `peers`. Preserve null values and read their `reason` or `*_reason`.
+`coverage` describes the data used for mention calculations.
+Check `history_start` and `latest_date` for the available history.
 For a custom period, retrieve each candidate's `get_channel_subscribers`
 history for the same dates at 5 credits per channel.
 Use `get_post` with `include_forwards=true` to request detected forwards.
@@ -659,12 +706,11 @@ REST post search and detail responses contain required `at_24h` and `at_7d`
 objects with views, likes, and comments. Check `state` (`measured`, `pending`,
 or `missed`) and preserve nulls as unknown. `gap_minutes` is the interval
 between measurements used to derive the values. When true, `within_tolerance`
-marks sufficient precision for channel metrics, using maximum gaps of
-12 hours for `at_24h` and 48 hours for `at_7d`.
+marks sufficient precision for channel metrics.
 The current `comments` value of `0` means either none or unknown.
 A nonempty `erid` list identifies ad labels. `mentioned_channels` lists
 other MaxStat channels mentioned in text or links, sorted by audience.
-Both fields are `null` for posts before September 13, 2026.
+In both fields, `null` means missing data and an empty list means no labels or mentions.
 `forwarded_from_channel` identifies the original channel for a repost or reply.
 It may be null when the original is absent from MaxStat or its channel is ambiguous.
 Channel references contain string `id`, `name`, `url`, and `avatar` fields.

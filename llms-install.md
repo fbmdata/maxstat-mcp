@@ -62,13 +62,16 @@ Reconnect, then check:
 
 1. MCP initialization succeeds with a protocol version that both client
    and server support.
-2. `tools/list` returns the 15 MaxStat tools in the
+2. `tools/list` returns the 16 MaxStat tools in the
    [tool reference](README.md#инструменты-mcp). Compare their names, not just the count.
 3. The read-only `get_account_limits` call returns your account limits.
 4. `get_categories` returns the current MAX channel categories.
 
 For `401` errors, check the token and the exact header name: `X-API-Token`.
 Keep this header when using the supplied configurations.
+
+If `get_channel_metrics` is missing after an update, reconnect and refresh
+`tools/list`.
 
 For `Unknown tool` errors from old webhook-subscription calls, refresh the
 client's tool list and remove those calls. The six subscription operations
@@ -79,6 +82,14 @@ were removed. `get_account_subscription` still returns billing information.
 Search MAX channels and posts, read channel profiles, track subscribers,
 views, reactions, and publishing activity, inspect post metrics and detected
 reposts, and check account credit usage.
+
+Use `get_channel_metrics` for channel indicators on a date at 5 credits per
+channel. Pass a string `channel_id` and optional `date` in `YYYY-MM-DD` format.
+Omit `date` for the latest available date. Compare channels with the same
+returned date and `metrics.version`. Keep `null` values with their `reason`
+or `*_reason`. Read the calculation windows and available history dates
+from the response. `coverage` describes the data used for mentions.
+For a custom date range, use the channel history tools.
 
 Set up monitoring and webhooks separately in the
 [dashboard](https://maxstat.ru/dashboard/monitoring). They are outside MCP.

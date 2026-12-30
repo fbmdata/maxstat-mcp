@@ -1,7 +1,7 @@
 {
   "name": "maxstat-plugins",
-  "description": "Поиск каналов и публикаций MAX, аудитория, просмотры и реакции.",
-  "version": "1.2.4",
+  "description": "Поиск каналов и публикаций MAX, показатели каналов на дату.",
+  "version": "1.3.0",
   "owner": {
     "name": "ООО «ФБМ Аналитикс» / FBM Analytics",
     "email": "info@fbmdata.ru",
@@ -11,7 +11,7 @@
     {
       "name": "maxstat",
       "source": "./plugins/maxstat",
-      "description": "Поиск каналов и публикаций MAX, сравнение аудитории, просмотров и реакций.",
+      "description": "Поиск каналов и публикаций MAX, показатели каналов на дату.",
       "author": {
         "name": "ООО «ФБМ Аналитикс» / FBM Analytics",
         "email": "info@fbmdata.ru",

@@ -1,13 +1,13 @@
 interface:
   display_name: "MaxStat Analytics"
   short_description: "Поиск и сравнение каналов и публикаций MAX"
-  default_prompt: "Use $maxstat-analytics to compare MAX channels by audience growth, views and reactions."
+  default_prompt: "Use $maxstat-analytics to compare MAX channel metrics on the same date and method version."
 
 dependencies:
   tools:
     - type: "mcp"
       value: "maxstat"
-      description: "Поиск каналов и публикаций MAX, аудитория, просмотры и реакции"
+      description: "Поиск каналов и публикаций MAX, показатели каналов на дату"
       transport: "streamable_http"
       url: "https://maxstat.ru/api/mcp"
 

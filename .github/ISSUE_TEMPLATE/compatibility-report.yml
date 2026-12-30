@@ -34,8 +34,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Версия клиента
-      placeholder: Например, 1.2.4
+      label: Версии клиента и плагина
+      placeholder: Укажите версию клиента и MaxStat, например MaxStat 1.3.0
     validations:
       required: true
 
